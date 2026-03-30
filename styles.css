@@ -1,0 +1,244 @@
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    /* Explicação: Garante que html e body ocupem 100% da altura da janela para layouts verticais. */
+}
+
+/* Tipografia e cores inspiradas na Netflix */
+:root {
+    --bg: #141414;
+    /* fundo escuro */
+    --card: #1f1f1f;
+    --text: #ffffff;
+    --muted: #b3b3b3;
+    --accent: #e50914;
+    /* vermelho Netflix */
+}
+
+/* Variáveis para o modo claro */
+.light-mode {
+    --bg: #f0f0f0;
+    /* Fundo claro */
+    --card: #ffffff;
+    /* Cartão claro */
+    --text: #141414;
+    /* Texto escuro */
+    --muted: #666666;
+    /* Texto muted mais escuro */
+    --accent: #e50914;
+    /* Mantém o vermelho Netflix */
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.4;
+    padding: 0 4%;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2vh 0;
+    /* Padding dinâmico baseado na altura */
+    width: 100%;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    /* Define um espaçamento fixo e seguro entre os botões */
+}
+
+header h1 {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+}
+
+.btn-login {
+    background-color: var(--accent);
+    /* Usa a cor de destaque */
+    color: white;
+    padding: 7px 17px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-login:hover {
+    background-color: var(--accent);
+    /* Mantém a cor de destaque no hover */
+}
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1vh 0;
+    /* Reduzido para evitar empurrar o conteúdo para fora */
+}
+
+#who-heading {
+    font-size: clamp(1.5rem, 5vh, 3rem);
+    /* Fonte agora também respeita a altura (vh) */
+    margin-bottom: 3vh;
+    /* Margem proporcional à altura */
+    text-align: center;
+    font-weight: 500;
+}
+
+.profiles-wrapper {
+    list-style: none;
+    width: 100%;
+}
+
+.profiles {
+    list-style: none;
+    display: grid;
+    /* Utilizamos vmin para que o tamanho responda à menor dimensão da tela (altura ou largura) */
+    /* Isso garante que a imagem caiba integralmente mesmo em telas com pouca altura */
+    grid-template-columns: repeat(auto-fit, minmax(clamp(100px, 20vmin, 200px), 1fr));
+    gap: clamp(0.5rem, 2vh, 2.5rem);
+    /* Gap reduzido em telas curtas */
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.profile {
+    text-align: center;
+    /* Explicação: Item individual de perfil */
+}
+
+.profile-btn {
+    display: inline-block;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: none;
+    text-decoration: none;
+    /* Remove o contorno do botão para que não envolva o texto */
+    cursor: pointer;
+}
+
+.profile-btn figure {
+    margin: 0;
+    /* Explicação: Container semântico para imagem + legenda */
+}
+
+.profile-btn img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    border: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.profile-btn:focus-visible img {
+    outline: none;
+    /* Remove o outline padrão do navegador */
+    border-color: var(--accent);
+}
+
+.profile-btn:hover img {
+    border-color: var(--accent);
+    transform: scale(1.05);
+}
+
+figcaption {
+    margin-top: 0.8rem;
+    color: var(--muted);
+    /* Usa a cor muted */
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    transition: color 0.2s;
+}
+
+.profile-btn:hover figcaption {
+    color: var(--accent);
+}
+
+footer {
+    padding: 1.5vh 0;
+    /* Padding menor no rodapé */
+    text-align: center;
+    /* Centraliza o texto do rodapé */
+    color: var(--accent);
+    font-size: 0.8rem;
+}
+
+/* Pequeno ajuste para imagens faltantes */
+img[alt=""] {
+    filter: grayscale(1);
+    /* Explicação: Se uma imagem não tiver alt, aplica um filtro grayscale para indicar ausência de conteúdo descritivo. */
+}
+
+/* Responsividade para Telas Pequenas: Alinhamento Vertical dos Perfis */
+@media (max-width: 480px) {
+    body {
+        padding: 0 2%;
+        /* Ganha espaço lateral em telas pequenas */
+    }
+
+    .profiles {
+        grid-template-columns: 1fr;
+        /* Força uma única coluna, garantindo o alinhamento vertical */
+        justify-items: center;
+        gap: 1.5vh;
+        /* Gap menor para caber os 3 perfis verticalmente */
+    }
+
+    .profile-btn img {
+        /* Limitamos a altura máxima para garantir que 3 imagens + textos caibam em 667px */
+        max-height: 15vh;
+        width: auto;
+        max-width: 35vmin;
+    }
+}
+
+/* Melhora a legibilidade e área de clique do botão Entrar apenas em telas verticais (Portrait) */
+@media (orientation: portrait) {
+    .btn-login {
+        padding: 10px 22px;
+        font-size: 1.1rem;
+    }
+}
+
+/* Estilos para o botão de alternância de tema (Ícones) */
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text);
+    transition: color 0.2s, transform 0.2s;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.theme-toggle-btn:hover {
+    color: var(--accent);
+    transform: scale(1.1);
+}

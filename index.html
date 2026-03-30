@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETFLIX</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>NETFLIX</h1>
+        <nav>
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Alternar entre modo claro e escuro">
+                <span>🌙</span>
+            </button>
+            <a href="#" class="btn-login">Entrar</a>
+        </nav>
+    </header>
+
+    <main>
+        <section aria-labelledby="who-heading">
+            <h2 id="who-heading">Quem está assistindo?</h2>
+            <ul class="profiles-wrapper">
+                <li>
+                    <ol class="profiles">
+                        <!-- Alterado de button para link (a) para navegar até a pasta catalogo -->
+                        <li class="profile">
+                            <a href="/catalogo/catalogo.html" class="profile-btn" aria-label="Selecionar Perfil 1">
+                                <figure>
+                                    <img src="/assets/perfil_1.jpg"
+                                        alt="Avatar do Perfil 1 — Close-up fotográfico de homem idoso com chapéu de feltro, óculos de sol e barba branca, em um ambiente rústico">
+                                    <figcaption>Perfil 1</figcaption>
+                                </figure>
+                            </a>
+                        </li>
+                        <li class="profile">
+                            <a href="/catalogo/catalogo.html" class="profile-btn" aria-label="Selecionar Perfil 2">
+                                <figure>
+                                    <img src="/assets/perfil_2.jpg"
+                                        alt="Avatar do Perfil 2 — Pin circular de metal dourado com alpinista cartoon escalando um penhasco de rocha com neve.">
+                                    <figcaption>Perfil 2</figcaption>
+                                </figure>
+                            </a>
+                        </li>
+                        <li class="profile">
+                            <a href="/catalogo/catalogo.html" class="profile-btn" aria-label="Selecionar Perfil 3">
+                                <figure>
+                                    <img src="/assets/perfil_3.jpg"
+                                        alt="Avatar do Perfil 3 — Ilustração em estilo stop-motion de um personagem excêntrico com cartola espiando por trás de uma cortina, cercado por elementos de cinema.">
+                                    <figcaption>Perfil 3</figcaption>
+                                </figure>
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Netflix</p>
+    </footer>
+
+</body>
+
+</html>
